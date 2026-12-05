@@ -1,16 +1,18 @@
 # gradient-key-lean
 
-Lean 4 proofs of results of *The gradient key on random tables*: Lemma 3.1, Propositions 3.2 (the path formula and its
-pruning claim, the example (3,4) and the row-by-row recurrence for F_n), 3.3 (with the integrality of the B_k and the
-rationality of the a_j), 3.5, 3.6
-and Corollary 3.4 (Section 3), and Lemmas 4.1–4.3 and Theorem 4.4 (Section 4).
-Also: `t_{3,5} = C(5) < t_{4,5}`; the 41 exact values for `n ≤ 6` given by Propositions 3.3, 3.5 and 3.6, and Table 2 rows
-`n ≤ 3`; the integrality of `(2^n)_m t_{n,m}(G)` and the uniqueness of the `a_j` from `N_m(0),…,N_m(M-1)`; the reduction to missing
-sets containing `0`; the maximum-length formula. The other computations of Section 3 are not formalized.
+Lean 4 proofs of results of *The Estimated Cost of Gradient Search Tree on Binary Words*: Lemmas 3.1–3.3 and Theorem 3.4
+(Section 3, the uniform bounds), Proposition 4.1 (with the integrality of the B_k and the rationality of the a_j),
+Corollary 5.1, Propositions 6.1 and 6.2, Lemma A.1 and Proposition A.2 (the path formula, its pruning claim and
+equation (A1)). Also: `C_avg(3,5;G) = C_min(5) < C_avg(4,5;G)`; the 41 exact values for `n ≤ 6` given by Propositions 4.1,
+6.1 and 6.2; the integrality of `(2^n)_m C_avg(n,m;G)` and the uniqueness of the `a_j` from `N_m(0),…,N_m(M-1)`; the
+reduction to missing sets containing `0`; the maximum-length formula; and, from earlier versions of the article, the
+example (3,4), the row-by-row recurrence for F_n and Table 2 rows `n ≤ 3`. The computations of gradient-key-impl are not
+formalized. Directory and declaration names (`Section3/`, `Section4/`, `theorem_4_4`) keep an earlier numbering:
+`Section3/` holds Sections 4–6 and Appendix A of the article, `Section4/` holds Section 3.
 `FORMALIZATION_STATUS.md` maps each result to its declaration.
 Code and data of the article: [gradient-key-impl](https://github.com/leshikus/gradient-key-impl). MIT licence.
 
-The final theorem of Section 4 is `GradientKey.Concrete.theorem_4_4` in `Section4/Theorem44.lean`:
+The final theorem of Section 3 (Theorem 3.4) is `GradientKey.Concrete.theorem_4_4` in `Section4/Theorem44.lean`:
 
 ```
 theorem_4_4 : ∀ (n m : ℕ) (hm : 2 ≤ m) (hsize : m ≤ 2 ^ n),
@@ -22,7 +24,7 @@ theorem_4_4 : ∀ (n m : ℕ) (hm : 2 ≤ m) (hsize : m ≤ 2 ^ n),
 'GradientKey.Concrete.theorem_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-`tG n m` is `t_{n,m}(G)`: the average over binary `n × m` tables with distinct columns of `(1/m) ∑_j L_j`, where `L_j` is the
+`tG n m` is `C_avg(n,m;G)`: the average over binary `n × m` tables with distinct columns of `(1/m) ∑_j L_j`, where `L_j` is the
 number of depths with a fork on the path of column `j`, and `G` tests the first row of largest quality `min(k, s-k)`.
 
 ## Build
@@ -40,8 +42,8 @@ Rules for changes: `CONTRIBUTING.md`.
 
 ## Layout
 
-- `Section3/`: the mathematical results of Section 3; module list in `FORMALIZATION_STATUS.md`.
-- `Section4/`: the proof; `Section4/STATUS.md` maps each result to its declaration.
+- `Section3/`: the results of Sections 4–6 and Appendix A; module list in `FORMALIZATION_STATUS.md`.
+- `Section4/`: the proof of Section 3 (uniform bounds); `Section4/STATUS.md` maps each result to its declaration.
 - `ci/`: `check_proofs.py` (shortcuts, roots, axioms), `expected_theorems.txt`, `generate_exact.py` (exact values from
   `data/fixed_n.csv`, a copy of `gradient-key-impl/data/small/fixed_n.csv`).
 - `drafts/`: the prompt of the current review. The original drafts and compiler logs are in the history (`aa1652f`).

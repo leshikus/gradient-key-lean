@@ -1,4 +1,6 @@
-# Section 4 in Lean: status
+# Section 3 of the article (uniform bounds) in Lean: status
+
+The directory `Section4/` and the name `theorem_4_4` keep an earlier numbering of the article.
 
 Lean `v4.36.0`, Mathlib `v4.36.0` (commit pinned in `lake-manifest.json`).
 `lake build Section4` and `lake env lean Section4/Check.lean` exit with 0.
@@ -10,16 +12,16 @@ No `sorry`, `admit`, `axiom`, `unsafe` or `native_decide` in `Section4/*.lean`.
 | Result | Lean declaration | Compiles | Hypotheses beyond the article's |
 |---|---|---|---|
 | Greedy invariants (nesting, split, no reuse, end by depth `n`, path tail) | `P1_GreedyPath`: `p1_no_row_reuse`, `p1_terminates_by_n`, `p1_sample_hTail`, `p1_finitePathData` | yes | none |
-| Lemma 4.1 (recurrence) | `Lemma41.concrete_expectedExcess_succ` | yes | none |
-| Lemma 4.1 (tail `t ≤ ∑ p_i + E(s_h-1)`) | `Theorem44.concrete_expectedTail` (from `FinitePathData.expectedTail` with `p1_finitePathData`) | yes | none |
-| Lemma 4.2, mean | `RowDeletion.conditional_inserted_imbalance_exact`, `_le_one` | yes | none |
-| Lemma 4.2, tail | `Hoeffding.conditional_inserted_imbalance_tail` | yes | none |
+| Lemma 3.1 (recurrence) | `Lemma41.concrete_expectedExcess_succ` | yes | none |
+| Lemma 3.1 (tail `C_avg(n,m;G) ≤ ∑ p_i + E(s_h-1)`) | `Theorem44.concrete_expectedTail` (from `FinitePathData.expectedTail` with `p1_finitePathData`) | yes | none |
+| Lemma 3.2, mean | `RowDeletion.conditional_inserted_imbalance_exact`, `_le_one` | yes | none |
+| Lemma 3.2, tail | `Hoeffding.conditional_inserted_imbalance_tail` | yes | none |
 | Conditioning on `∂_r A = B`, `j = j₀` | `P3_ConditionalFibre.sampleFibreEquiv`, `unconditional_row_mean_le_one`, `unconditional_row_tail_of_extension_tails` | yes | none |
 | Deleted path, pair closure, prefix coupling | `DeletedPath.delCand_congr`, `delCand_pairClosed`, `delCand_eq_candidateAt` | yes | none |
-| Lemma 4.3, first bound | `Lemma43.expectedImbalance_le_rows` | yes | none |
-| Lemma 4.3, logarithmic bound | `Lemma43.expectedImbalance_le_log` (truncation: `Truncation.sum_on_event_le_phi`) | yes | none |
-| Theorem 4.4, displayed bound and (a)–(c) | `GradientKeySection4.theorem_4_4_from_finite_paths` | yes | the Lemma 4.1/4.3 estimates, discharged below |
-| `E[sampleDepth] = t_{n,m}(G)` | `Theorem44.expectedDepth_eq_tG`, `leafDepth_eq_pathDepth` | yes | none |
+| Lemma 3.3, first bound | `Lemma43.expectedImbalance_le_rows` | yes | none |
+| Lemma 3.3, logarithmic bound | `Lemma43.expectedImbalance_le_log` (truncation: `Truncation.sum_on_event_le_phi`) | yes | none |
+| Theorem 3.4, displayed bound and (a)–(c) | `GradientKeySection4.theorem_4_4_from_finite_paths` | yes | the Lemma 3.1/3.3 estimates, discharged below |
+| `E[sampleDepth] = C_avg(n,m;G)` | `Theorem44.expectedDepth_eq_tG`, `leafDepth_eq_pathDepth` | yes | none |
 | Sample space nonempty | `Theorem44.sample_nonempty` | yes | none |
 | Final theorem | `Theorem44.theorem_4_4` | yes | only `2 ≤ m`, `m ≤ 2^n`, and `2ℓ - 2 ≤ n` in (c) |
 
