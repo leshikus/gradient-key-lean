@@ -546,7 +546,8 @@ theorem theorem_4_4_c
 ## Corollaries with `ell = Nat.log 2 m`
 
 These statements have no free logarithmic chord hypothesis and use the original
-range `2 ≤ m ≤ 2^n`. The only non-arithmetic obligations are Lemmas 4.1--4.3.
+range `2 ≤ m ≤ 2^n`. The only non-arithmetic hypotheses are Lemmas 4.1--4.3,
+discharged for the concrete path in `Theorem44.lean`.
 -/
 
 /-- Theorem 4.4(a), taking `ell` to be `floor(log₂ m)`. -/
@@ -688,7 +689,7 @@ end GradientKey
 /-!
 ## Finite-uniform interface for the random path
 
-A concrete `Ω` will eventually consist of pairs `(A,j)`, where `A` is an
+The concrete `Ω` is `Concrete.Sample n m`: pairs `(A,j)`, where `A` is an
 injective binary table and `j` is a column.  This module deliberately does
 not assume independence of rows, or any unproved inequality.  It uses only
 finite sums and pointwise facts that any correctly constructed greedy path
@@ -696,9 +697,10 @@ must satisfy.
 
 Compared with the earlier `theorem_4_4_all_from_probabilistic_lemmas`, this
 interface proves `hInit`, `0 ≤ p_i ≤ 1`, `p_i=0 → V_i=0`, and the expected
-tail inequality from a pointwise path-length bound.  It leaves the actual
-conditional transition identity (Lemma 4.1) and the two hard imbalance
-estimates (Lemma 4.3) as explicit obligations.
+tail inequality from a pointwise path-length bound.  It takes the
+conditional transition identity (Lemma 4.1) and the two imbalance
+estimates (Lemma 4.3) as hypotheses; `Lemma41.lean` and `Lemma43.lean` prove
+them for the concrete path, and `Theorem44.theorem_4_4` assembles them.
 -/
 
 namespace GradientKey
@@ -855,8 +857,9 @@ end FinitePathData
 
 /-- The full statement of Theorem 4.4 for a finite uniform path model.
 The initial expectation, probability bounds, zero-if-no-fork property,
-and expected tail bound are all proved above.  Only the transition
-identity and the two nontrivial estimates of Lemma 4.3 remain hypotheses. -/
+and expected tail bound are all proved above.  The transition
+identity and the two estimates of Lemma 4.3 are hypotheses here;
+`Theorem44.theorem_4_4` discharges them for the concrete path. -/
 theorem theorem_4_4_from_finite_paths
     (n m : ℕ) (hm : 2 ≤ m) (hsize : m ≤ 2 ^ n)
     (P : FinitePathData Ω m)
@@ -970,10 +973,10 @@ when scores tie, applied to the rows in increasing order.  The recursive
 `candidateAt` function is therefore the path followed by column `j`,
 provided the table has distinct columns.
 
-These definitions do *not* by themselves prove the three deep assumptions
-of Theorem 4.4.  In particular, a formal proof that every non-singleton
-candidate set is split, that the path ends within `n` rows, and that
-row-deletion yields the Lemma 4.3 bounds is still required.
+The three assumptions of Theorem 4.4 on this path (every non-singleton
+candidate set is split, the path ends within `n` rows, and row deletion
+yields the Lemma 4.3 bounds) are proved in `P1_GreedyPath.lean`,
+`DeletedPath.lean` and `Lemma43.lean`.
 -/
 
 namespace GradientKey.Concrete
@@ -1072,7 +1075,8 @@ theorem sampleImbalance_zero_leaf (hn : 0 < n)
   exact if_pos h
 
 /-- Bridge the concrete greedy path to the finite-uniform theorem.
-`hTail` is the remaining *pointwise* tree argument from Lemma 4.1. -/
+`hTail` is the *pointwise* tree argument from Lemma 4.1, proved as
+`p1_sample_hTail` in `P1_GreedyPath.lean`. -/
 noncomputable def finitePathData (hn : 0 < n)
     (hTail : ∀ ω : Sample n m, ∀ h,
       sampleDepth hn ω ≤
@@ -1094,9 +1098,9 @@ end GradientKey.Concrete
 
 Once one identifies the singleton columns in a row-deleted table,
 the quantity `s - 2k` is the sum of independent fair signs on these
-singleton columns.  The independence is still to be established from
-the row-extension bijection. The following *finite algebra* needs only
-pairwise orthogonality of the signs, and yields the exact value of the
+singleton columns.  The following *finite algebra* needs only
+pairwise orthogonality of the signs, proved below from the bit flips
+`flipExtension`, and yields the exact value of the
 conditional mean squared imbalance, `f/s ≤ 1`.
 -/
 

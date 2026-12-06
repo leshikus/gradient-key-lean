@@ -3,9 +3,7 @@ import GradientKeySection4
 /-!
 P1: concrete greedy-path invariants.
 
-STATUS: NOT COMPILED (no Lean, lake, or installed Mathlib in the runtime).
-This file imports the unchanged v4 candidate baseline. All declarations below are
-proof attempts, not verified theorem claims. The mathematical content is tied
+This file builds on `GradientKeySection4.lean`. The mathematical content is tied
 to the baseline's `candidateStep`, `candidateAt`, and `pathDepth` definitions.
 -/
 

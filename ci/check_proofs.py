@@ -5,6 +5,7 @@
 2. Every Lean module of Section3/ and Section4/ is a root of its Lake library.
 3. Every theorem in ci/expected_theorems.txt has an axiom report in the checker logs,
    and every report lists only propext, Classical.choice and Quot.sound.
+4. ci/AuditAll.lean (the axiom audit of every declaration) imports and lists every root.
 
 Usage: python3 ci/check_proofs.py LOG [LOG ...]
 """
@@ -75,6 +76,16 @@ def main() -> int:
             if path.stem not in roots and path.stem != "Check":
                 errors.append(f"{path.relative_to(ROOT)}: not a root of library {lib['name']}")
         print(f"library {lib['name']}: {len(roots)} roots")
+
+    audit = (ROOT / "ci/AuditAll.lean").read_text()
+    imported = set(re.findall(r"(?m)^import (\S+)$", audit))
+    listed = set(re.findall(r"`(\w+)", audit.split("def auditModules", 1)[1].split("def allowedAxioms", 1)[0]))
+    all_roots = {r for lib in lake.get("lean_lib", []) for r in lib.get("roots", [])}
+    for r in sorted(all_roots - imported):
+        errors.append(f"ci/AuditAll.lean: root {r} is not imported")
+    for r in sorted(all_roots - listed):
+        errors.append(f"ci/AuditAll.lean: root {r} is not in auditModules")
+    print(f"ci/AuditAll.lean: {len(imported & all_roots)} of {len(all_roots)} roots imported")
 
     expected = [l.strip() for l in (ROOT / "ci/expected_theorems.txt").read_text().splitlines()
                 if l.strip() and not l.startswith("#")]

@@ -2,16 +2,12 @@ import GradientKeySection4
 import Mathlib.Probability.Moments.SubGaussian
 
 /-!
-# P5: uniform inserted-row tail, work in progress
+# P5: uniform inserted-row tail
 
-This is an *uncompiled* extension of `GradientKeySection4.lean` version 4.
-It proposes a proof script for an algebraic product-factorization statement for the bits at the
-unique columns of a fixed feasible deleted-row table, based solely on the
-existing bit-flip equivalences. It also gives a proof script for the zero-free-bits case of
-the requested tail inequality.
-
-The nonzero-free-bits concentration estimate is **not yet formalized**.
-No proof gaps are disguised as declarations or assumptions.
+An extension of `GradientKeySection4.lean`: the product factorization of the bits at the
+unique columns of a fixed feasible deleted-row table, from the bit-flip equivalences, and the
+zero-free-bits case of the tail inequality. The concentration estimate for nonzero free bits is
+`conditional_inserted_imbalance_tail` in `Hoeffding.lean`, which uses `unique_sign_mgf_exact` below.
 
 Mathematically, for `F = uniqueIn B S`, `f = F.card`, `s = S.card` and
 `Y(x) = ∑ a ∈ F, signedBit x.1 a`, the existing

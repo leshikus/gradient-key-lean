@@ -24,7 +24,8 @@
 
 ## After every change
 
-1. Register each new module in the `roots` of its library in `lakefile.toml`.
+1. Register each new module in the `roots` of its library in `lakefile.toml`, and add `import <Module>` and its name
+   in `auditModules` to `ci/AuditAll.lean`.
 2. In `Section3/Check3.lean` (or `Section4/Check.lean`) add `import <Module>`, `#check @thm` and `#print axioms thm`
    for each final theorem; add its name to `ci/expected_theorems.txt`.
 3. Add a row to `FORMALIZATION_STATUS.md`: article result, Lean declaration, module.
@@ -33,6 +34,7 @@
    lake build
    lake env lean Section3/Check3.lean > /tmp/check3.log
    lake env lean Section4/Check.lean > /tmp/check4.log
+   lake env lean ci/AuditAll.lean
    python3 ci/check_proofs.py /tmp/check3.log /tmp/check4.log
    ```
 5. Commit, push to `main`, and confirm that CI (`.github/workflows/lean.yml`, the same checks) passes for that commit.

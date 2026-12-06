@@ -3,13 +3,9 @@ import Mathlib
 /-!
 P7: analytic aggregation for the logarithmic half of Lemma 4.3.
 
-STATUS: NOT COMPILED. This file is an isolated candidate, since the baseline Lean
-file and STATUS file named in the task were not among the supplied attachments.
-
-The *tail -> truncated expectation* lemma has NOT been formalized here.  The
-`htrunc` hypothesis in `tailAggregation_of_truncated` is a missing local P7
-obligation, not an upstream hypothesis and not a proved consequence of `htail`.
-No theorem in this file claims otherwise.
+`tailAggregation_of_truncated` takes the *tail -> truncated expectation* step as its
+hypothesis `htrunc`. `Lemma43.expectedImbalance_le_log` discharges `htrunc` with
+`Truncation.sum_on_event_le_phi`.
 -/
 
 open scoped BigOperators
@@ -166,8 +162,8 @@ theorem uniformProb_nonneg {Ω : Type*} [Fintype Ω]
   · exact Nat.cast_nonneg _
 
 open Classical in
-/-- This theorem does not yet derive `htrunc` from the distributional tail
-    estimate; `htrunc` is a P7 proof obligation. -/
+/-- The aggregation on a finite uniform space, with `htrunc` as a hypothesis
+    (`Lemma43.lean` uses `tailAggregation_of_truncated` directly). -/
 theorem finiteUniform_aggregation
     {Ω : Type*} [Fintype Ω] [Nonempty Ω]
     {n i : ℕ} (hi : i < n)
