@@ -11,6 +11,7 @@ import P3_FiniteFibreCore
 import P3_ConditionalFibre
 import P5_InsertedRowTail
 import P7_TailAggregation
+import GoodForks
 import TreeDepth
 import Dense
 import Missing
@@ -83,7 +84,7 @@ imports every root). -/
 def auditModules : List Name :=
   [`GradientKeySection4, `Lemma41, `Truncation, `Hoeffding, `DeletedPath, `Lemma43, `Theorem44,
    `P1_GreedyPath, `P2_SizeRecurrence, `P3_FiniteFibreCore, `P3_ConditionalFibre, `P5_InsertedRowTail,
-   `P7_TailAggregation, `TreeDepth, `Dense, `Missing, `NearBall, `Counting, `NearDense, `Optimal,
+   `P7_TailAggregation, `GoodForks, `TreeDepth, `Dense, `Missing, `NearBall, `Counting, `NearDense, `Optimal,
    `RowList, `StirlingSum, `FirstsCount, `SmallM, `Asymptotic, `NearTwo, `NearTwoTop, `NearTwoSets,
    `PairCount, `NearTwoCount, `NearDense2, `Check3, `Mobius, `SmallItems, `Examples, `NumerZero,
    `PathFork, `PathShape, `PathGreedy, `PathFactor, `PathMobius, `PathRows, `PathDefs,

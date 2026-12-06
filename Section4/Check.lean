@@ -3,6 +3,7 @@ import Lemma41
 import Lemma43
 import Hoeffding
 import GradientKeySection4
+import GoodForks
 
 open GradientKey.Concrete
 
@@ -32,3 +33,9 @@ open GradientKey.Concrete
 #print axioms GradientKey.Concrete.expectedImbalance_le_rows
 #check @GradientKey.Concrete.expectedImbalance_le_log
 #print axioms GradientKey.Concrete.expectedImbalance_le_log
+
+-- Entropy identity and good forks (Lemma 3.4)
+#check @entropy_identity_tree
+#print axioms entropy_identity_tree
+#check @good_forks_bound
+#print axioms good_forks_bound

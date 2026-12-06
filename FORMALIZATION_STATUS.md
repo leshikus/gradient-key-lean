@@ -53,6 +53,8 @@ and `C(m)` are `C_avg(n,m;G)` and `C_min(m)`. `V_j` of the Lean files is `U_j` o
 | Proposition S3.2, `m = 2^n - n - 1`, `n ≥ 3` | `prop_near_dense_one` (`Section3/NearDense.lean`) | verified |
 | Proposition S3.2, `m = 2^n - n - 2`, `n ≥ 4` | `prop_near_dense_two` (`Section3/NearDense2.lean`) | verified |
 | Lemmas 3.1–3.3, Theorem 3.4 and (a)–(c) | `theorem_4_4` (`Section4/Theorem44.lean`); see `Section4/STATUS.md` | verified |
+| Lemma 3.4 of the revised article (good forks): for every full binary tree with `m ≥ 2` leaves and `T > 0`, the forks of entropy deficiency at most `T` contribute at most `(T/2 + 1) m` | `good_forks_bound` (`Section4/GoodForks.lean`, trees as the inductive type `FullTree`) | verified (tree statement only; its use for the greedy trees is not formalized) |
+| Entropy identity on a full binary tree: total leaf depth `= m log_2 m +` sum of the entropy deficiencies of the forks (the tree form of Lemma 3.1(iii) of the revised article) | `entropy_identity_tree` (`Section4/GoodForks.lean`) | verified (tree statement only) |
 
 Not formalized: the computations of gradient-key-impl (the engines, the solution of the Vandermonde system for
 the `a_j` of `m ≤ 13`, the exact values for `n ≤ 6` other than the 41
@@ -112,3 +114,4 @@ the closed form `completeCost m = ℓ + 2 - 2^{ℓ+1}/m`); and the range `(2^n)_
 | `Interpolation` | `(2^n)_m C_avg(n,m;G)` is a column sum (Remark S2.3); uniqueness of the `a_j` from `N_m(0..M-1)` (Lemma S4.3) |
 | `Translation` | translation `w ↦ w ⊕ v`; the double count of `(R,w)`; mean over missing sets containing `0` (Lemma S4.4) |
 | `MaxLength` | the counting argument for any statistic of first appearances; the maximum length (Remark S4.5) |
+| `GoodForks` (in `Section4/`) | full binary trees; `entropy_identity_tree`; the potential `Φ` and `good_forks_bound` |

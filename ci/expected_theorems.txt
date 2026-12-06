@@ -171,3 +171,5 @@ J_bounds
 coeffA_J
 numTypes_eq
 coeffA_rational
+entropy_identity_tree
+good_forks_bound
