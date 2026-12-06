@@ -1,18 +1,19 @@
 # gradient-key-lean
 
-Lean 4 proofs of results of *The Estimated Cost of Gradient Search Tree on Binary Words*: Lemmas 3.1–3.3 and Theorem 3.4
-(Section 3, the uniform bounds), Proposition 4.1 (with the integrality of the B_k and the rationality of the a_j),
-Corollary 5.1, Propositions 6.1 and 6.2, Lemma A.1 and Proposition A.2 (the path formula, its pruning claim and
-equation (A1)). Also: `C_avg(3,5;G) = C_min(5) < C_avg(4,5;G)`; the 41 exact values for `n ≤ 6` given by Propositions 4.1,
-6.1 and 6.2; the integrality of `(2^n)_m C_avg(n,m;G)` and the uniqueness of the `a_j` from `N_m(0),…,N_m(M-1)`; the
-maximum-length formula; and, from earlier versions of the article, the example (3,4), the row-by-row recurrence for F_n,
-Table 2 rows `n ≤ 3` and the reduction to missing sets containing `0` (used by `gradient_complement` of
-gradient-key-impl). The computations of gradient-key-impl are not formalized.
-Section 6 of the article gives the Lean theorems `prop_dense_cost`, `prop_dense` (`Section3/Dense.lean`),
-`prop_near_dense_one` (`Section3/NearDense.lean`) and `prop_near_dense_two` (`Section3/NearDense2.lean`) as the proofs
-of Propositions 6.1 and 6.2.
+Lean 4 proofs of results of the article *The Average Cost of Gradient Search Trees on Random Binary Words* and of its
+supplement [Supplementary exact results](https://github.com/leshikus/gradient-key-impl/blob/main/docs/supplementary-exact-results.md) (`docs/supplementary-exact-results.md` of gradient-key-impl; its
+statement numbers carry the prefix S).
+Article: Lemmas 3.1–3.3 and Theorem 3.4 (Section 3, the uniform bounds), Proposition 4.1 and Corollary 4.2 (Section 4,
+the exact formula for fixed `m` and the exponential convergence), and `C_avg(3,5;G) = C_min(5) < C_avg(4,5;G)` (end of
+Section 4). Supplement: Lemma S2.1, Proposition S2.2 and equation (S1) (the path formula and its pruning claim), the
+integrality of `(2^n)_m C_avg(n,m;G)` (Remark S2.3), Propositions S3.1 and S3.2 (dense and near-dense tables),
+Lemmas S4.1–S4.4 (the `B_k` are integers; `N_m(n) = 0` for `0 ≤ n < ⌈log_2 m⌉`; `N_m(0),…,N_m(M-1)` determine the
+`a_j`; the mean over the sets of missing words that contain the word `0`) and Remark S4.5 (the maximum length).
+Also: the 41 exact values for `n ≤ 6` given by Proposition 4.1 (`m ≤ 3`) and Propositions S3.1, S3.2; and, from earlier
+versions of the article, the example (3,4), the row-by-row recurrence for F_n and Table 2 rows `n ≤ 3`.
+The computations of gradient-key-impl are not formalized.
 Directory names, declaration names (`Section3/`, `Section4/`, `theorem_4_4`) and the docstrings of the `.lean` files
-keep an earlier numbering: `Section3/` holds Sections 4–6 and Appendix A of the article, `Section4/` holds Section 3.
+keep an earlier numbering: `Section3/` holds Section 4 of the article and the supplement, `Section4/` holds Section 3.
 `FORMALIZATION_STATUS.md` maps each result to its declaration and the earlier numbers to the current ones.
 Code and data of the article: [gradient-key-impl](https://github.com/leshikus/gradient-key-impl). MIT licence.
 
@@ -48,7 +49,7 @@ Rules for changes: `CONTRIBUTING.md`.
 
 ## Layout
 
-- `Section3/`: the results of Sections 4–6 and Appendix A; module list in `FORMALIZATION_STATUS.md`.
+- `Section3/`: the results of Section 4 of the article and of the supplement; module list in `FORMALIZATION_STATUS.md`.
 - `Section4/`: the proof of Section 3 (uniform bounds); `Section4/STATUS.md` maps each result to its declaration.
 - `ci/`: `check_proofs.py` (shortcuts, roots, axioms), `expected_theorems.txt`, `AuditAll.lean` (the transitive axioms
   of every constant of every module), `generate_exact.py` (exact values from
