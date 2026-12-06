@@ -1,6 +1,7 @@
 # Section 3 of the article (uniform bounds) in Lean: status
 
-The directory `Section4/` and the name `theorem_4_4` keep an earlier numbering of the article.
+The directory `Section4/` and the name `theorem_4_4` keep an earlier numbering of the article. `Section4/` also holds
+Section 5 of the supplement (the `README.md` of gradient-key-impl, statement numbers with the prefix S).
 
 Lean `v4.36.0`, Mathlib `v4.36.0` (commit pinned in `lake-manifest.json`).
 `lake build Section4` and `lake env lean Section4/Check.lean` exit with 0.
@@ -9,21 +10,28 @@ No `sorry`, `admit`, `axiom`, `unsafe` or `native_decide` in `Section4/*.lean`.
 
 ## Verification matrix
 
-| Result | Lean declaration | Compiles | Hypotheses beyond the article's |
+| Result | Lean declaration | Status | Hypotheses beyond the article's |
 |---|---|---|---|
-| Greedy invariants (nesting, split, no reuse, end by depth `n`, path tail) | `P1_GreedyPath`: `p1_no_row_reuse`, `p1_terminates_by_n`, `p1_sample_hTail`, `p1_finitePathData` | yes | none |
-| Lemma 3.1 (recurrence) | `Lemma41.concrete_expectedExcess_succ` | yes | none |
-| Lemma 3.1 (tail `C_avg(n,m;G) ≤ ∑ p_i + E(s_h-1)`) | `Theorem44.concrete_expectedTail` (from `FinitePathData.expectedTail` with `p1_finitePathData`) | yes | none |
-| Lemma 3.2, mean | `RowDeletion.conditional_inserted_imbalance_exact`, `_le_one` | yes | none |
-| Lemma 3.2, tail | `Hoeffding.conditional_inserted_imbalance_tail` | yes | none |
-| Conditioning on `∂_r A = B`, `j = j₀` | `P3_ConditionalFibre.sampleFibreEquiv`, `unconditional_row_mean_le_one`, `unconditional_row_tail_of_extension_tails` | yes | none |
-| Deleted path, pair closure, prefix coupling | `DeletedPath.delCand_congr`, `delCand_pairClosed`, `delCand_eq_candidateAt` | yes | none |
-| Lemma 3.3, first bound | `Lemma43.expectedImbalance_le_rows` | yes | none |
-| Lemma 3.3, logarithmic bound | `Lemma43.expectedImbalance_le_log` (truncation: `Truncation.sum_on_event_le_phi`) | yes | none |
-| Theorem 3.4, displayed bound and (a)–(c) | `GradientKeySection4.theorem_4_4_from_finite_paths` | yes | the Lemma 3.1/3.3 estimates, discharged below |
-| `E[sampleDepth] = C_avg(n,m;G)` | `Theorem44.expectedDepth_eq_tG`, `leafDepth_eq_pathDepth` | yes | none |
-| Sample space nonempty | `Theorem44.sample_nonempty` | yes | none |
-| Final theorem | `Theorem44.theorem_4_4` | yes | only `2 ≤ m`, `m ≤ 2^n`, and `2ℓ - 2 ≤ n` in (c) |
+| Greedy invariants (nesting, split, no reuse, end by depth `n`, path tail) | `P1_GreedyPath`: `p1_no_row_reuse`, `p1_terminates_by_n`, `p1_sample_hTail`, `p1_finitePathData` | formally proved | none |
+| Lemma 3.1(i) (recurrence) | `Lemma41.concrete_expectedExcess_succ` | formally proved | none |
+| Lemma 3.1(ii) (`C_avg(n,m;G) ≤ ∑ p_i + E(s_h-1)`) | `Theorem44.concrete_expectedTail` (from `FinitePathData.expectedTail` with `p1_finitePathData`) | formally proved | none |
+| Lemma 3.1(iii) for a fixed full binary tree (total leaf depth `= m log_2 m +` the sum of the entropy deficiencies) | `GoodForks.entropy_identity_tree` | formally proved | none |
+| Lemma 3.1(iii) averaged over the path of a random column | | not formalized | |
+| Lemma 3.2, the inserted row and the first estimate `E v_r(S) ≤ 1` | `RowDeletion.conditional_inserted_imbalance_exact`, `_le_one` | formally proved | none |
+| Lemma 3.2, the second estimate (entropy tail `2^{1-z}`) | | not formalized | |
+| Lemma S5.1 (the quadratic tail `2e^{-z/2}`; the tail of Lemma 3.2 in earlier versions) | `Hoeffding.conditional_inserted_imbalance_tail` | formally proved | none |
+| Conditioning on `∂_r A = B`, `j = j₀` | `P3_ConditionalFibre.sampleFibreEquiv`, `unconditional_row_mean_le_one`, `unconditional_row_tail_of_extension_tails` | formally proved | none |
+| Deleted path, pair closure, prefix coupling | `DeletedPath.delCand_congr`, `delCand_pairClosed`, `delCand_eq_candidateAt` | formally proved | none |
+| Lemma 3.3, the first estimate `V_i ≤ n/(n-i)` | `Lemma43.expectedImbalance_le_rows` | formally proved | none |
+| Lemma 3.3, the second estimate (entropy tail `(2n/(n-i)) 2^{-z}`) | | not formalized | |
+| Lemma S5.2 (the logarithmic bound on `V_i`; the second estimate of Lemma 3.3 in earlier versions) | `Lemma43.expectedImbalance_le_log` (truncation: `Truncation.sum_on_event_le_phi`); the bound `2 + 2 ln(2n/(n-i))`: `GradientKeySection4.imbalance_of_lemma_4_3` | formally proved | none |
+| Lemma 3.4 (good forks, on full binary trees) | `GoodForks.good_forks_bound` | formally proved | none |
+| Theorem 3.5(a) and Proposition S5.3(a), from the estimates above | `GradientKeySection4.theorem_4_4_from_finite_paths` | formally proved | the Lemma 3.1/3.3 estimates, discharged below |
+| `E[sampleDepth] = C_avg(n,m;G)` | `Theorem44.expectedDepth_eq_tG`, `leafDepth_eq_pathDepth` | formally proved | none |
+| Sample space nonempty | `Theorem44.sample_nonempty` | formally proved | none |
+| Final theorem: Proposition S5.3(a) (first and second conjuncts), Theorem 3.5(a) (third), and `C_avg(n,m;G) < log_2 m + 2` for `2ℓ_m - 2 ≤ n` (fourth) | `Theorem44.theorem_4_4` | formally proved | only `2 ≤ m`, `m ≤ 2^n`, and `2ℓ_m - 2 ≤ n` in the fourth conjunct |
+| Theorem 3.5(b) | | not formalized | |
+| Proposition S5.3(b) | | not formalized | |
 
 ## What was done to each draft
 
